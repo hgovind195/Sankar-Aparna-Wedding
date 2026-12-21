@@ -1,0 +1,11 @@
+{
+  "name": "sankar-aparna-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive wedding invitation website for Sankar & Aparna (Sunday, 31 January 2027), built from Stitch project 4268369545912209362.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF8F3">
+  <title>Sankar &amp; Aparna — Wedding Wishes &amp; Blessings</title>
+  <meta name="description" content="Share your warm wishes and blessings for Sankar &amp; Aparna. Every message appears live for family and friends visiting the wedding invitation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Merriweather+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <script src="./js/common.js" defer></script>
+  <script src="./js/wishes.js" defer></script>
+  <script src="./js/animations.js" defer></script>
+</head>
+<body>
+  <div class="backdrop-watercolor page-shell">
+    <!-- Floating Navigation Bar -->
+    <nav class="site-nav" aria-label="Wedding navigation">
+      <div class="site-nav__inner">
+        <a href="./index.html" class="site-nav__link">Welcome</a>
+        <a href="./invitation.html" class="site-nav__link">Invitation</a>
+        <a href="./schedule.html" class="site-nav__link">Schedule</a>
+        <a href="./wishes.html" class="site-nav__link" aria-current="page">Wishes</a>
+      </div>
+    </nav>
+
+    <main class="container-rsvp anim-enter">
+      <!-- Top Back Bar -->
+      <div class="top-bar">
+        <a href="./invitation.html" class="btn btn--outline btn--compact">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"></path>
+            <path d="M19 12H5"></path>
+          </svg>
+          <span>Back to Invitation</span>
+        </a>
+
+        <a href="./schedule.html" class="btn btn--outline btn--compact">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <path d="M16 2v4M8 2v4M3 10h18"></path>
+          </svg>
+          <span>Event Schedule</span>
+        </a>
+      </div>
+
+      <!-- Header Card -->
+      <header class="sheet text-center stack-sm items-center">
+        <span class="text-label-sm uppercase text-secondary tracking-widest">
+          Live Guestbook &amp; Blessings Wall
+        </span>
+        <h1 class="text-display-lg text-primary text-balance">
+          Wedding Wishes &amp; Comments
+        </h1>
+        <p class="text-title-lg uppercase text-on-surface tracking-wider date-banner__row">
+          <span class="nowrap">Sankar &amp; Aparna</span>
+          <span class="date-banner__sep" aria-hidden="true">&middot;</span>
+          <span class="nowrap">31<sup style="font-size:0.65em;">st</sup> January 2027</span>
+        </p>
+        <p class="text-body-md text-on-surface-variant text-pretty" style="max-width: 36rem;">
+          Leave a heartfelt wish, blessing, or memory for the couple. Your message is visible to everyone who opens this wedding invitation.
+        </p>
+      </header>
+
+      <!-- Write a Wish Form -->
+      <section aria-label="Post a Wedding Wish" class="sheet sheet--strong">
+        <form id="wish-form" class="stack-lg" novalidate>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="wish-name" class="text-label-lg text-on-surface">
+                Your Name <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="wish-name"
+                name="name"
+                type="text"
+                maxlength="60"
+                required
+                placeholder="e.g., Arjun Menon &amp; Family"
+                class="field__input"
+              >
+            </div>
+
+            <div class="field">
+              <label for="wish-relation" class="text-label-lg text-on-surface">
+                Relation or City (Optional)
+              </label>
+              <input
+                id="wish-relation"
+                name="relation"
+                type="text"
+                maxlength="50"
+                placeholder="e.g., Friend · Kochi"
+                class="field__input"
+              >
+            </div>
+          </div>
+
+          <!-- Blessing Tag Pills -->
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend text-label-lg text-on-surface">
+              Choose a mood
+            </legend>
+            <div class="wish-tag-picker">
+              <label class="wish-tag-option">
+                <input type="radio" name="wishTag" value="Blessings" checked>
+                <span>Blessings</span>
+              </label>
+              <label class="wish-tag-option">
+                <input type="radio" name="wishTag" value="Congratulations">
+                <span>Congratulations</span>
+              </label>
+              <label class="wish-tag-option">
+                <input type="radio" name="wishTag" value="With Love">
+                <span>With Love</span>
+              </label>
+              <label class="wish-tag-option">
+                <input type="radio" name="wishTag" value="See You There">
+                <span>See You There</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Message Textarea -->
+          <div class="field">
+            <div class="field__label-row">
+              <label for="wish-message" class="text-label-lg text-on-surface">
+                Your Wish &amp; Blessing <span class="text-error" aria-hidden="true">*</span>
+              </label>
+              <span id="wish-char-count" class="text-body-sm text-on-surface-variant tabular-nums">0 / 500</span>
+            </div>
+            <textarea
+              id="wish-message"
+              name="message"
+              rows="4"
+              maxlength="500"
+              required
+              placeholder="Write your warm wishes and blessings for Sankar &amp; Aparna..."
+              class="field__textarea"
+            ></textarea>
+          </div>
+
+          <!-- Hidden honeypot against bots -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="wish-website">Leave blank</label>
+            <input id="wish-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-footer">
+            <span class="text-body-sm text-on-surface-variant">
+              Visible to all guests visiting this invitation
+            </span>
+            <button id="wish-submit-btn" type="submit" class="btn btn--primary btn--lg btn--full-mobile">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+              <span>Post Your Wish</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Live Shared Wishes Wall -->
+      <section id="wishes-wall" aria-label="Shared Wedding Wishes" class="sheet stack-lg">
+        <div class="wishes-wall__header">
+          <div class="stack-xs">
+            <span class="text-label-sm uppercase text-secondary tracking-widest">
+              Messages From Loved Ones
+            </span>
+            <h2 class="text-headline-md text-primary">Wishes Wall</h2>
+          </div>
+
+          <div class="wishes-wall__controls">
+            <span id="wishes-count" class="pill tabular-nums">0 Wishes</span>
+            <button
+              id="wishes-clear-btn"
+              type="button"
+              class="btn btn--outline btn--compact wish-clear-btn hidden"
+              aria-label="Delete all wishes"
+              title="Delete all wishes"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+              <span>Clear All</span>
+            </button>
+            <button
+              id="wishes-refresh-btn"
+              type="button"
+              class="btn-icon"
+              aria-label="Refresh wishes"
+              title="Refresh wishes"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                <path d="M8 16H3v5"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="wishes-status" class="text-body-sm text-on-surface-variant text-center">Loading wishes...</p>
+
+        <p id="wishes-empty" class="text-body-md text-on-surface-variant text-center hidden" style="padding: 20px 0;">
+          Be the first to share a blessing for Sankar &amp; Aparna above!
+        </p>
+
+        <div id="wishes-list" class="wishes-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Closing Regards + Subtle Host Control -->
+      <footer class="sheet closing-footer" style="padding: 28px 24px;">
+        <span class="text-label-sm uppercase text-on-surface-variant tracking-widest">
+          With Warm Regards
+        </span>
+        <p class="text-headline-md uppercase text-primary tracking-wider">
+          Akash &amp; Lakshmi
+        </p>
+
+        <div class="host-footer-bar">
+          <button
+            id="host-mode-btn"
+            type="button"
+            class="host-toggle-btn"
+            aria-label="Host moderation mode"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span id="host-mode-label">Host</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Simple Host PIN Modal -->
+  <div id="host-pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="host-pin-title">
+    <div class="sheet sheet--strong modal-card stack-md">
+      <div class="stack-xs text-center">
+        <h2 id="host-pin-title" class="text-headline-md text-primary">Host Mode</h2>
+        <p class="text-body-sm text-on-surface-variant">Enter your private Host PIN to manage or delete comments.</p>
+      </div>
+
+      <form id="host-pin-form" class="stack-md" novalidate>
+        <div class="field">
+          <label for="host-pin-input" class="sr-only">Host PIN</label>
+          <input
+            id="host-pin-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="12"
+            placeholder="Enter PIN"
+            class="field__input text-center tabular-nums"
+            style="letter-spacing: 0.28em; font-weight: 600;"
+            required
+          >
+          <p id="host-pin-error" class="text-body-sm text-error text-center hidden"></p>
+        </div>
+
+        <div class="cta-row">
+          <button id="host-pin-cancel" type="button" class="btn btn--outline btn--compact">Cancel</button>
+          <button id="host-pin-submit" type="submit" class="btn btn--primary btn--compact">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

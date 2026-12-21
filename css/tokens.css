@@ -1,0 +1,113 @@
+/* Design System Tokens — Extracted from Stitch project 4268369545912209362
+ * "Sankar & Aparna — Kerala Parchment Wedding"
+ */
+
+:root {
+  /* Colors */
+  --color-primary: #532908;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #6e3f1d;
+  --color-on-primary-container: #ffdcc7;
+
+  --color-secondary: #4d6536;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #cfecb0;
+  --color-on-secondary-container: #21360c;
+
+  --color-tertiary: #003851;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #015072;
+  --color-on-tertiary-container: #c7e7ff;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  --color-background: #fff8f3;
+  --color-on-background: #221a0d;
+
+  --color-surface: #fff8f3;
+  --color-surface-dim: #e8d8c2;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff2e1;
+  --color-surface-container: #fcecd5;
+  --color-surface-container-high: #f6e6d0;
+  --color-surface-container-highest: #f0e0ca;
+
+  --color-on-surface: #221a0d;
+  --color-on-surface-variant: #52443c;
+
+  --color-outline: #84746b;
+  --color-outline-variant: #d6c3b8;
+  --color-shadow: #221a0d;
+  --color-qr-ink: #251a04;
+
+  /* Translucent parchment surfaces */
+  --surface-glass-80: rgba(255, 248, 243, 0.8);
+  --surface-glass-85: rgba(255, 248, 243, 0.86);
+  --surface-glass-90: rgba(255, 248, 243, 0.92);
+  --surface-low-80: rgba(255, 242, 225, 0.8);
+  --surface-low-90: rgba(255, 242, 225, 0.9);
+  --surface-low-95: rgba(255, 242, 225, 0.95);
+  --surface-low-50: rgba(255, 242, 225, 0.55);
+
+  /* Typography families */
+  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-headline: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-title: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Merriweather Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-label: "Merriweather Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Type scale (fluid mobile-first bounds) */
+  --text-script-lg: 4rem;            /* 64px max */
+  --text-script-lg-mobile: 2.65rem;  /* 42px min */
+  --text-display-lg: 2.5rem;         /* 40px max */
+  --text-display-lg-mobile: 1.5rem;  /* 24px min */
+  --text-headline-lg: 2rem;          /* 32px max */
+  --text-headline-md: 1.5rem;        /* 24px max */
+  --text-title-lg: 1.25rem;          /* 20px max */
+  --text-title-sm: 0.875rem;         /* 14px */
+  --text-body-lg: 1.125rem;          /* 18px */
+  --text-body-md: 0.9375rem;         /* 15px */
+  --text-body-sm: 0.8125rem;         /* 13px */
+  --text-label-lg: 0.875rem;         /* 14px */
+  --text-label-sm: 0.75rem;          /* 12px */
+
+  /* Safe-area insets for notched mobile devices */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Spacing scale (8px base) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 48px;
+  --space-page: 24px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 10px -2px rgba(34, 26, 13, 0.08), 0 1px 3px rgba(34, 26, 13, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(34, 26, 13, 0.12), 0 2px 6px rgba(34, 26, 13, 0.06);
+
+  /* Motion */
+  --duration-state: 150ms;
+  --duration-enter: 300ms;
+  --ease-state: ease-out;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout widths */
+  --max-w-landing: 42rem; /* 672px */
+  --max-w-rsvp: 48rem;    /* 768px */
+  --max-w-page: 56rem;    /* 896px */
+}
