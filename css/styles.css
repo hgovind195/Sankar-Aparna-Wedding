@@ -625,11 +625,11 @@ button, input, select, textarea {
   bottom: 0;
   right: 0;
   z-index: -1;
-  width: min(52vw, 15rem);
-  aspect-ratio: 1039 / 1391;
+  width: min(68vw, 18rem);
+  aspect-ratio: 941 / 1672;
   height: auto;
-  opacity: 0.14;
-  transform: translate(18%, 12%);
+  opacity: 0.28;
+  transform-origin: right bottom;
 }
 
 .intro-section {
@@ -1664,8 +1664,7 @@ button, input, select, textarea {
   }
   .nirapara-watermark {
     width: min(32rem, 42vw);
-    opacity: 0.18;
-    transform: translate(16%, 12%);
+    opacity: 0.42;
   }
 }
 

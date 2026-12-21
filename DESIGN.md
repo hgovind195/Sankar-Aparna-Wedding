@@ -197,7 +197,8 @@ All assets were fetched from Stitch project `4268369545912209362` into `assets/`
 
 - `assets/images/couple_holding_hands.png` (`701×472`, `1.485:1`) — Watercolor illustration of bride & groom holding hands (Landing)
 - `assets/images/malayalam_monogram.png` (`446×386`, `1.155:1`) — Golden Malayalam `ശ`/`അ` monogram with swans & pink lotuses (Landing)
-- `assets/images/nirapara.png` (`1039×1391`, `0.747:1`) — Golden brass rice pot with jasmine garland (Invitation decorative watermark)
+- `assets/images/temple-pillar-decor.png` (`941×1672`, `9:16`, transparent PNG) — Kerala carved temple pillar, banana leaves, jasmine garlands, lit brass Nilavilakku & uruli (Invitation right-edge decor)
+- `assets/images/nirapara.png` (`1039×1391`, `0.747:1`) — Golden brass rice pot with jasmine garland (archived asset)
 - `assets/images/wedding_couple_fire.png` (`1010×1186`, `0.852:1`) — Bride & groom walking around sacred wedding fire (Invitation stage)
 - `assets/uploads/soft-watercolour-sky-and-sand-gradient-dc4e9b.png` (`941×1672`, `9:16`) — Watercolor sky & sand gradient background (Landing, Invitation, RSVP; rendered on a fixed `::before` layer to prevent vertical stretch on tall mobile scroll)
 - `assets/uploads/whatsapp-image-2026-12-11-at-1-24-50-pm-27271c.jpg` (`1254×1254`, `1:1`) — Illustrated portrait & S&A monogram emblem (Invitation intro)

@@ -471,12 +471,13 @@ body.page-leaving {
 }
 
 .nirapara-watermark {
-  animation: nirapara-breathe 9s ease-in-out infinite;
+  animation: nirapara-breathe 8.5s ease-in-out infinite;
+  transform-origin: right bottom;
 }
 
 @keyframes nirapara-breathe {
-  0%, 100% { transform: translate(18%, 12%) scale(1); }
-  50% { transform: translate(16%, 10%) scale(1.045); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.015); }
 }
 
 /* Countdown tiles staggered wave + digit tick pop */
@@ -677,11 +678,11 @@ body.page-leaving {
   transform: scale(1.14);
 }
 
-/* Desktop override keeps Nirapara drift centered */
+/* Desktop override keeps temple pillar anchored cleanly */
 @media (min-width: 768px) {
   @keyframes nirapara-breathe {
-    0%, 100% { transform: translate(16%, 12%) scale(1); }
-    50% { transform: translate(14%, 9.5%) scale(1.04); }
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.018); }
   }
 }
 
