@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/invitation", "destination": "/invitation.html" },
+    { "source": "/schedule", "destination": "/schedule.html" },
+    { "source": "/wishes", "destination": "/wishes.html" },
+    { "source": "/comments", "destination": "/wishes.html" },
+    { "source": "/rsvp", "destination": "/wishes.html" },
+    { "source": "/rsvp.html", "destination": "/wishes.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js|html)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ]
+}
