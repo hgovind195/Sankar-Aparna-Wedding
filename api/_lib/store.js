@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
+import { get, put } from '@vercel/blob';
 
 export const ALLOWED_TAGS = new Set(['Blessings', 'Congratulations', 'With Love', 'See You There']);
-export const WISHES_KEY = 'sankar_aparna_wishes_v1';
+export const WISHES_PATH = 'wishes.json';
 
 const SEED_WISHES = [
   {
@@ -16,53 +17,52 @@ const SEED_WISHES = [
   }
 ];
 
-function getRedisConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
-  if (!url || !token) return null;
-  return { url: url.replace(/\/+$/, ''), token };
-}
-
-async function redisCommand(commandArgs) {
-  const cfg = getRedisConfig();
-  if (!cfg) {
-    const err = new Error('REDIS_NOT_CONFIGURED');
+function ensureBlobConfigured() {
+  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.BLOB_STORE_ID) {
+    const err = new Error('BLOB_NOT_CONFIGURED');
     err.statusCode = 503;
     throw err;
   }
-
-  const res = await fetch(cfg.url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${cfg.token}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(commandArgs)
-  });
-
-  if (!res.ok) {
-    const err = new Error(`Redis error (${res.status})`);
-    err.statusCode = 502;
-    throw err;
-  }
-
-  const data = await res.json();
-  return data.result;
 }
 
 export async function getWishes() {
-  const raw = await redisCommand(['GET', WISHES_KEY]);
-  if (!raw) {
+  ensureBlobConfigured();
+
+  let result = null;
+  try {
+    result = await get(WISHES_PATH, { access: 'private', useCache: false });
+  } catch (err) {
+    if (err && (err.name === 'BlobNotFoundError' || err.statusCode === 404)) {
+      await saveWishes(SEED_WISHES);
+      return [...SEED_WISHES];
+    }
+    throw err;
+  }
+
+  if (!result || result.statusCode !== 200 || !result.stream) {
     await saveWishes(SEED_WISHES);
     return [...SEED_WISHES];
   }
-  const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+
+  const text = await new Response(result.stream).text();
+  if (!text.trim()) {
+    await saveWishes(SEED_WISHES);
+    return [...SEED_WISHES];
+  }
+
+  const parsed = JSON.parse(text);
   const list = Array.isArray(parsed) ? parsed : [];
   return list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 export async function saveWishes(list) {
-  await redisCommand(['SET', WISHES_KEY, JSON.stringify(list)]);
+  ensureBlobConfigured();
+  await put(WISHES_PATH, JSON.stringify(list, null, 2), {
+    access: 'private',
+    contentType: 'application/json; charset=utf-8',
+    addRandomSuffix: false,
+    allowOverwrite: true
+  });
 }
 
 export function verifyHostPin(candidate) {
@@ -103,12 +103,13 @@ export function sendJson(res, statusCode, payload) {
 }
 
 export function handleStoreError(res, err) {
-  if (err && err.message === 'REDIS_NOT_CONFIGURED') {
+  if (err && err.message === 'BLOB_NOT_CONFIGURED') {
     sendJson(res, 503, {
-      error: 'Wishes storage is not connected yet. Add Upstash Redis in Vercel Storage to enable live wishes.'
+      error: 'Wishes storage is not connected yet. Connect a Vercel Blob store in Vercel Storage.'
     });
     return;
   }
+  console.error('Wishes API error:', err);
   const code = err && err.statusCode ? err.statusCode : 500;
   sendJson(res, code, { error: 'Something went wrong. Please try again.' });
 }

@@ -23,14 +23,11 @@ npm start
 ```
 The server listens on `0.0.0.0:5173` and prints both your local (`http://127.0.0.1:5173`) and mobile Wi-Fi LAN URLs.
 
-## Deploy on Vercel (with Live Shared Wishes)
-This repo is pre-configured with `vercel.json` and zero-dependency serverless API routes under `api/`:
-
-1. Go to https://vercel.com/new and import **`hgovind195/Sankar-Aparna-Wedding`** (Framework Preset: **Other**; leave Build Command & Output Directory blank).
-2. In your Vercel project → **Storage** tab → connect **Upstash Redis** (free tier). Vercel automatically sets `KV_REST_API_URL` / `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`).
-3. In **Settings → Environment Variables**, add:
-   - `HOST_PIN` = your private 6-digit PIN (e.g., `500062`)
-4. Redeploy from **Deployments** — every wish, heart, and Host PIN delete now persists globally in real time!
+## Production Deployment (Vercel)
+- **Live URL:** https://sankar-aparna-wedding.vercel.app
+- **Storage:** Private **Vercel Blob** store (`sankar-aparna-wishes`) automatically provisioned via `BLOB_READ_WRITE_TOKEN` for persistent shared wishes (`api/_lib/store.js`).
+- **Environment Variable:** `HOST_PIN` (encrypted in Vercel for Production, Preview, and Development).
+- **Clean routes:** `/`, `/invitation`, `/schedule`, `/wishes` (`/rsvp` redirects to `/wishes`).
 
 ## Host PIN Configuration
 - Set the `HOST_PIN` environment variable in production, or edit the gitignored local file `data/host-pin.txt`.
