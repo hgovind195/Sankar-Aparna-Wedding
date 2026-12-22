@@ -225,7 +225,7 @@ button, input, select, textarea {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: max(8px, var(--safe-top));
+  padding-top: max(28px, calc(var(--safe-top) + 20px));
   padding-right: max(16px, calc(var(--safe-right) + 16px));
   padding-bottom: max(28px, calc(var(--safe-bottom) + 20px));
   padding-left: max(16px, calc(var(--safe-left) + 16px));
@@ -561,7 +561,7 @@ button, input, select, textarea {
 .landing-monogram {
   display: block;
   margin: 0 auto;
-  width: min(56vw, calc(24svh * 1.155), 15rem);
+  width: min(64vw, calc(32svh * 1.155), 17rem);
   aspect-ratio: 446 / 386;
   height: auto;
   object-fit: contain;
@@ -618,17 +618,35 @@ button, input, select, textarea {
 }
 
 /* Invitation page specifics — natural aspect ratios preserved */
-.nirapara-watermark {
+.temple-pillar-left {
   pointer-events: none;
   user-select: none;
   position: fixed;
   bottom: 0;
-  right: 0;
+  left: 0;
   z-index: -1;
-  width: min(68vw, 18rem);
-  aspect-ratio: 941 / 1672;
+  width: min(62vw, 17rem);
+  aspect-ratio: 1024 / 1536;
   height: auto;
-  opacity: 0.28;
+  object-fit: contain;
+  object-position: left bottom;
+  opacity: 0.34;
+  transform-origin: left bottom;
+}
+
+.nirapara-watermark {
+  pointer-events: none;
+  user-select: none;
+  position: fixed;
+  bottom: max(6px, var(--safe-bottom));
+  right: clamp(6px, 2vw, 24px);
+  z-index: -1;
+  height: clamp(138px, 24svh, 230px);
+  width: auto;
+  aspect-ratio: 1024 / 1536;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.72;
   transform-origin: right bottom;
 }
 
@@ -785,45 +803,40 @@ button, input, select, textarea {
   width: 100%;
 }
 
-/* Moving couple-around-fire illustration stage — exact 1010/1186 aspect ratio */
+/* Ceremonial Wedding Mandapam Illustration — neatly bounded within the frame */
 .animation-stage {
   position: relative;
   width: 100%;
-  padding: clamp(8px, 3vw, 24px) 0;
+  padding: clamp(4px, 2vw, 12px) 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.animation-stage__inner {
+.mandapam-frame {
   position: relative;
-  width: min(76vw, 24rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.flame-aura {
-  position: absolute;
-  bottom: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 48%;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius-full);
-  background: radial-gradient(circle, rgba(255, 200, 112, 0.72) 0%, rgba(246, 230, 208, 0.4) 55%, transparent 75%);
-  filter: blur(18px);
-  pointer-events: none;
-}
-
-.animation-stage__img {
-  position: relative;
-  z-index: 10;
   width: 100%;
-  aspect-ratio: 1010 / 1186;
+  max-width: 40rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: clamp(16px, 4vw, 22px);
+  border: 1px solid var(--color-outline-variant);
+  background: var(--surface-glass-80);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(8px, 2.2vw, 14px);
+}
+
+.mandapam-frame__img {
+  display: block;
+  width: 100%;
+  max-height: min(68svh, 30rem);
+  aspect-ratio: 1280 / 999;
   height: auto;
+  margin: 0 auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 18px rgba(34, 26, 13, 0.1));
+  border-radius: clamp(10px, 2.8vw, 14px);
 }
 
 /* Venues Grid & QR Cards */
@@ -1662,9 +1675,15 @@ button, input, select, textarea {
     bottom: 0;
     width: 22rem;
   }
+  .temple-pillar-left {
+    width: min(30rem, 38vw);
+    opacity: 0.56;
+  }
+
   .nirapara-watermark {
-    width: min(32rem, 42vw);
-    opacity: 0.42;
+    height: clamp(180px, 25svh, 260px);
+    width: auto;
+    opacity: 0.9;
   }
 }
 
@@ -1681,7 +1700,7 @@ button, input, select, textarea {
 }
 
 @media print {
-  .site-nav, .temple-decor, .nirapara-watermark, .toast, .scroll-cue { display: none !important; }
+  .site-nav, .temple-decor, .temple-pillar-left, .nirapara-watermark, .toast, .scroll-cue { display: none !important; }
   .backdrop-watercolor::before, .backdrop-parchment::before { display: none !important; }
   .sheet, .card-action, .card-elevated { box-shadow: none !important; background: #ffffff !important; }
 }

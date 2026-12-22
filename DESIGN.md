@@ -186,7 +186,7 @@ Canonical components from Stitch `components/`:
 
 ## Screen Architecture
 
-1. **Landing Page (`index.html` ← `screens/landing/LandingPage.html`)** — Soft watercolor sky-and-sand backdrop, couple holding hands watercolor illustration, Malayalam monogram emblem with swans & lotuses, `Sankar & Aparna` script display heading, `Enter Invitation` pill CTA with quick links to Schedule & RSVP.
+1. **Landing Page (`index.html` ← `screens/landing/LandingPage.html`)** — Vertically centered layout over the soft watercolor sky-and-sand backdrop featuring the Malayalam monogram emblem with swans & lotuses, `Sankar & Aparna` script display heading, `Enter Invitation` pill CTA, and quick links to Schedule & Wishes.
 2. **Wedding Invitation (`invitation.html` ← `screens/wedding-invitation/WeddingInvitation.html`)** — Watercolor sky-and-sand backdrop with watermarked golden `Nirapara` rice pot; illustrated couple monogram intro section (radial-masked multiply blend); hero invitation sheet with sacred Ganesha SVG, family lineage, wedding date banner, live 1-second countdown timer, View Events & RSVP CTAs; moving ceremonial couple-around-fire illustration stage; two-column Marriage Venue (Akhilanjali Convention Centre, Varanad) & Reception Venue (Hilltop Convention Center, Cherthala) cards with real self-contained SVG QR codes, copy-address buttons, and Google Maps links; closing blessings footer (`Akash & Lakshmi`) with Google Calendar link and `.ics` download.
 3. **Event Schedule & Timeline (`schedule.html` ← `screens/event-schedule/EventSchedule.html`)** — Antique parchment texture (`ca550b01d5b66dacd10e3ae06af30b16-caab51.jpg`) with live animated Kerala temple decorations (`templ-ad9e13.png`); back navigation & date badge; Morning Ceremony vertical timeline (10:00 AM Welcome, 10:30 AM Ceremony Commences, highlighted 11:00 AM Auspicious Muhurtham, 12:00 PM Traditional Wedding Sadhya); Evening Reception card (5:00 PM – 9:30 PM at Hilltop Convention Center, Cherthala); closing regards footer.
 4. **RSVP & Attendance Confirmation (`rsvp.html` ← `screens/rsvp/RsvpConfirmation.html`)** — Watercolor sky-and-sand backdrop; RSVP form (Full Name, Phone/Email, mutually-exclusive event checkboxes, Guest Count, Arrival/Dietary Note, Blessings & Wishes); client-side `localStorage` persistence; confirmation summary card with Update Response action and saved wishes preview.
@@ -197,9 +197,12 @@ All assets were fetched from Stitch project `4268369545912209362` into `assets/`
 
 - `assets/images/couple_holding_hands.png` (`701×472`, `1.485:1`) — Watercolor illustration of bride & groom holding hands (Landing)
 - `assets/images/malayalam_monogram.png` (`446×386`, `1.155:1`) — Golden Malayalam `ശ`/`അ` monogram with swans & pink lotuses (Landing)
-- `assets/images/temple-pillar-decor.png` (`941×1672`, `9:16`, transparent PNG) — Kerala carved temple pillar, banana leaves, jasmine garlands, lit brass Nilavilakku & uruli (Invitation right-edge decor)
+- `assets/images/temple-pillar-left.png` (`1024×1536`, `2:3`, transparent PNG) — Kerala carved wooden pillar, banana leaves, golden elephant & flowers (Invitation & Wishes flush left-edge decor)
+- `assets/images/nilavilakku-lotus.png` (`1024×1536`, `2:3`, transparent PNG) — Lit brass Nilavilakku with white lotus flowers & bud (Invitation bottom-right corner decor, ~24–25svh height)
+- `assets/images/temple-pillar-decor.png` (`941×1672`, `9:16`, transparent PNG) — Kerala carved temple pillar, banana leaves & garlands (archived asset)
 - `assets/images/nirapara.png` (`1039×1391`, `0.747:1`) — Golden brass rice pot with jasmine garland (archived asset)
-- `assets/images/wedding_couple_fire.png` (`1010×1186`, `0.852:1`) — Bride & groom walking around sacred wedding fire (Invitation stage)
+- `assets/images/wedding_mandapam.png` (`1280×999`, `1.281:1`, transparent PNG) — Watercolor couple seated in floral Kerala wedding mandapam (Invitation framed centerpiece)
+- `assets/images/wedding_couple_fire.png` (`1010×1186`, `0.852:1`) — Bride & groom walking around sacred wedding fire (archived asset)
 - `assets/uploads/soft-watercolour-sky-and-sand-gradient-dc4e9b.png` (`941×1672`, `9:16`) — Watercolor sky & sand gradient background (Landing, Invitation, RSVP; rendered on a fixed `::before` layer to prevent vertical stretch on tall mobile scroll)
 - `assets/uploads/whatsapp-image-2026-12-11-at-1-24-50-pm-27271c.jpg` (`1254×1254`, `1:1`) — Illustrated portrait & S&A monogram emblem (Invitation intro)
 - `assets/uploads/ca550b01d5b66dacd10e3ae06af30b16-caab51.jpg` (`576×1024`, `9:16`) — Antique aged parchment background texture (Schedule; fixed `::before` layer)

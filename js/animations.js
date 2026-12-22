@@ -77,8 +77,9 @@
     document.body.appendChild(layer);
   }
 
-  /* 3. Rising Warm Embers on the Fire Couple Stage */
+  /* 3. Rising Warm Embers on the Fire Couple Stage (only when live fire canvas exists) */
   function initFireEmbers() {
+    if (!document.querySelector('[data-live-fire]')) return;
     var stage = document.querySelector('.animation-stage__inner');
     if (!stage) return;
 
@@ -184,11 +185,10 @@
 
   function initScrollReveals() {
     // Landing page
-    assignReveal('.landing-hero-feet', 'reveal-zoom', 0);
-    assignReveal('.landing-monogram', 'reveal-scale', 140);
-    assignReveal('.container-landing h1', 'reveal-up', 260);
-    assignReveal('.landing-date-line', 'reveal-up', 340);
-    assignReveal('.landing-actions', 'reveal-up', 420);
+    assignReveal('.landing-monogram', 'reveal-scale', 0);
+    assignReveal('.container-landing h1', 'reveal-up', 140);
+    assignReveal('.landing-date-line', 'reveal-up', 240);
+    assignReveal('.landing-actions', 'reveal-up', 320);
 
     // Script names get warm gold ink shimmer
     document.querySelectorAll('h1.text-script-lg, h2.text-script-lg').forEach(function (el) {

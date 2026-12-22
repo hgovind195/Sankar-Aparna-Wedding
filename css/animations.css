@@ -470,6 +470,16 @@ body.page-leaving {
   }
 }
 
+.temple-pillar-left {
+  animation: pillar-left-breathe 8.5s ease-in-out infinite;
+  transform-origin: left bottom;
+}
+
+@keyframes pillar-left-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.015); }
+}
+
 .nirapara-watermark {
   animation: nirapara-breathe 8.5s ease-in-out infinite;
   transform-origin: right bottom;
@@ -730,6 +740,17 @@ body.page-leaving {
 
 .wish-tag-option span:active {
   transform: scale(0.95);
+}
+
+/* Subtle breathing zoom strictly inside the mandapam frame */
+.mandapam-frame__img {
+  animation: mandapam-breathe 7.5s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes mandapam-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
 }
 
 /* Complete Accessibility Support */
