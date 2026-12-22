@@ -255,6 +255,7 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   gap: clamp(20px, 5vw, 32px);
+  overflow-x: clip;
 }
 
 .container-rsvp {
@@ -266,6 +267,7 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   gap: clamp(18px, 4.5vw, 28px);
+  overflow-x: clip;
 }
 
 /* Floating Site Navigation — single-row mobile fit */
@@ -561,7 +563,7 @@ button, input, select, textarea {
 .landing-monogram {
   display: block;
   margin: 0 auto;
-  width: min(64vw, calc(32svh * 1.155), 17rem);
+  width: min(62vw, calc(30svh * 1.155), 16.5rem);
   aspect-ratio: 446 / 386;
   height: auto;
   object-fit: contain;
@@ -617,36 +619,20 @@ button, input, select, textarea {
   color: var(--color-secondary);
 }
 
-/* Invitation page specifics — natural aspect ratios preserved */
-.temple-pillar-left {
-  pointer-events: none;
-  user-select: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  width: min(62vw, 17rem);
-  aspect-ratio: 1024 / 1536;
-  height: auto;
-  object-fit: contain;
-  object-position: left bottom;
-  opacity: 0.34;
-  transform-origin: left bottom;
-}
-
+/* Invitation bottom-right Nilavilakku decor */
 .nirapara-watermark {
   pointer-events: none;
   user-select: none;
   position: fixed;
   bottom: max(6px, var(--safe-bottom));
-  right: clamp(6px, 2vw, 24px);
+  right: clamp(4px, 1.5vw, 16px);
   z-index: -1;
-  height: clamp(138px, 24svh, 230px);
+  height: clamp(104px, 20svh, 156px);
   width: auto;
   aspect-ratio: 1024 / 1536;
   object-fit: contain;
   object-position: right bottom;
-  opacity: 0.72;
+  opacity: 0.55;
   transform-origin: right bottom;
 }
 
@@ -815,7 +801,7 @@ button, input, select, textarea {
 
 .mandapam-frame {
   position: relative;
-  width: min(82vw, 22rem);
+  width: min(86vw, 21rem);
   margin: 0 auto;
   overflow: visible;
   background: transparent;
@@ -827,6 +813,7 @@ button, input, select, textarea {
 .mandapam-frame__img {
   display: block;
   width: 100%;
+  max-height: 46svh;
   aspect-ratio: 1280 / 999;
   height: auto;
   margin: 0 auto;
@@ -839,6 +826,9 @@ button, input, select, textarea {
 @media (min-width: 640px) {
   .mandapam-frame {
     width: min(68vw, 26rem);
+  }
+  .mandapam-frame__img {
+    max-height: none;
   }
 }
 
@@ -887,6 +877,9 @@ button, input, select, textarea {
 .venue-card__actions .btn {
   flex: 1;
   min-width: 0;
+  padding-inline: clamp(10px, 3vw, 18px);
+  font-size: clamp(0.76rem, 3.3vw, 0.875rem);
+  white-space: normal;
 }
 
 .footer-divider {
@@ -1416,12 +1409,15 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: max(16px, var(--safe-top)) 16px max(16px, var(--safe-bottom));
+  overflow-y: auto;
 }
 
 .modal-card {
   width: 100%;
   max-width: 22rem;
+  max-height: 90svh;
+  overflow-y: auto;
   box-shadow: var(--shadow-md);
 }
 
@@ -1642,7 +1638,7 @@ button, input, select, textarea {
     width: min(24rem, calc(34svh * 1.485));
   }
   .landing-monogram {
-    width: min(16rem, calc(24svh * 1.155));
+    width: min(20rem, calc(34svh * 1.155));
   }
   .venues-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1678,12 +1674,8 @@ button, input, select, textarea {
     bottom: 0;
     width: 22rem;
   }
-  .temple-pillar-left {
-    width: min(30rem, 38vw);
-    opacity: 0.56;
-  }
-
   .nirapara-watermark {
+    right: clamp(12px, 2vw, 24px);
     height: clamp(180px, 25svh, 260px);
     width: auto;
     opacity: 0.9;
@@ -1703,7 +1695,7 @@ button, input, select, textarea {
 }
 
 @media print {
-  .site-nav, .temple-decor, .temple-pillar-left, .nirapara-watermark, .toast, .scroll-cue { display: none !important; }
+  .site-nav, .temple-decor, .nirapara-watermark, .toast, .scroll-cue { display: none !important; }
   .backdrop-watercolor::before, .backdrop-parchment::before { display: none !important; }
   .sheet, .card-action, .card-elevated { box-shadow: none !important; background: #ffffff !important; }
 }

@@ -262,11 +262,16 @@ body.page-leaving {
 }
 
 .reveal-left {
-  transform: translate3d(-28px, 0, 0);
+  transform: translate3d(-16px, 0, 0);
 }
 
 .reveal-right {
-  transform: translate3d(28px, 0, 0);
+  transform: translate3d(16px, 0, 0);
+}
+
+@media (min-width: 768px) {
+  .reveal-left { transform: translate3d(-28px, 0, 0); }
+  .reveal-right { transform: translate3d(28px, 0, 0); }
 }
 
 .reveal-scale {
@@ -468,16 +473,6 @@ body.page-leaving {
     transform: scale(1.06);
     filter: drop-shadow(0 0 12px rgba(196, 138, 42, 0.38));
   }
-}
-
-.temple-pillar-left {
-  animation: pillar-left-breathe 8.5s ease-in-out infinite;
-  transform-origin: left bottom;
-}
-
-@keyframes pillar-left-breathe {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-6px) scale(1.015); }
 }
 
 .nirapara-watermark {

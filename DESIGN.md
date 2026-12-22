@@ -197,7 +197,6 @@ All assets were fetched from Stitch project `4268369545912209362` into `assets/`
 
 - `assets/images/couple_holding_hands.png` (`701×472`, `1.485:1`) — Watercolor illustration of bride & groom holding hands (Landing)
 - `assets/images/malayalam_monogram.png` (`446×386`, `1.155:1`) — Golden Malayalam `ശ`/`അ` monogram with swans & pink lotuses (Landing)
-- `assets/images/temple-pillar-left.png` (`1024×1536`, `2:3`, transparent PNG) — Kerala carved wooden pillar, banana leaves, golden elephant & flowers (Invitation & Wishes flush left-edge decor)
 - `assets/images/nilavilakku-lotus.png` (`1024×1536`, `2:3`, transparent PNG) — Lit brass Nilavilakku with white lotus flowers & bud (Invitation bottom-right corner decor, ~24–25svh height)
 - `assets/images/temple-pillar-decor.png` (`941×1672`, `9:16`, transparent PNG) — Kerala carved temple pillar, banana leaves & garlands (archived asset)
 - `assets/images/nirapara.png` (`1039×1391`, `0.747:1`) — Golden brass rice pot with jasmine garland (archived asset)
