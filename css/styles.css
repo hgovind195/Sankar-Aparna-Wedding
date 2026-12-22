@@ -803,11 +803,11 @@ button, input, select, textarea {
   width: 100%;
 }
 
-/* Ceremonial Wedding Mandapam Illustration — neatly bounded within the frame */
+/* Ceremonial Wedding Mandapam Illustration — softly blended directly into watercolor canvas */
 .animation-stage {
   position: relative;
   width: 100%;
-  padding: clamp(4px, 2vw, 12px) 0;
+  padding: clamp(6px, 2.2vw, 16px) 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -815,28 +815,31 @@ button, input, select, textarea {
 
 .mandapam-frame {
   position: relative;
-  width: 100%;
-  max-width: 40rem;
+  width: min(82vw, 22rem);
   margin: 0 auto;
-  overflow: hidden;
-  border-radius: clamp(16px, 4vw, 22px);
-  border: 1px solid var(--color-outline-variant);
-  background: var(--surface-glass-80);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  box-shadow: var(--shadow-sm);
-  padding: clamp(8px, 2.2vw, 14px);
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
 .mandapam-frame__img {
   display: block;
   width: 100%;
-  max-height: min(68svh, 30rem);
   aspect-ratio: 1280 / 999;
   height: auto;
   margin: 0 auto;
   object-fit: contain;
-  border-radius: clamp(10px, 2.8vw, 14px);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 52%, #000 72%, transparent 99%);
+  mask-image: radial-gradient(ellipse 92% 90% at 50% 52%, #000 72%, transparent 99%);
+}
+
+@media (min-width: 640px) {
+  .mandapam-frame {
+    width: min(68vw, 26rem);
+  }
 }
 
 /* Venues Grid & QR Cards */
