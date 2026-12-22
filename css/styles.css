@@ -652,9 +652,7 @@ button, input, select, textarea {
   aspect-ratio: 1 / 1;
   height: auto;
   object-fit: contain;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 48%, #000 62%, transparent 82%);
-  mask-image: radial-gradient(ellipse 68% 68% at 50% 48%, #000 62%, transparent 82%);
+  filter: drop-shadow(0 6px 14px rgba(34, 26, 13, 0.08));
 }
 
 .scroll-cue {

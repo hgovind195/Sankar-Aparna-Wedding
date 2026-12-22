@@ -203,6 +203,7 @@ All assets were fetched from Stitch project `4268369545912209362` into `assets/`
 - `assets/images/wedding_mandapam.png` (`1280×999`, `1.281:1`, transparent PNG) — Watercolor couple seated in floral Kerala wedding mandapam (Invitation framed centerpiece)
 - `assets/images/wedding_couple_fire.png` (`1010×1186`, `0.852:1`) — Bride & groom walking around sacred wedding fire (archived asset)
 - `assets/uploads/soft-watercolour-sky-and-sand-gradient-dc4e9b.png` (`941×1672`, `9:16`) — Watercolor sky & sand gradient background (Landing, Invitation, RSVP; rendered on a fixed `::before` layer to prevent vertical stretch on tall mobile scroll)
-- `assets/uploads/whatsapp-image-2026-12-11-at-1-24-50-pm-27271c.jpg` (`1254×1254`, `1:1`) — Illustrated portrait & S&A monogram emblem (Invitation intro)
+- `assets/images/sa_monogram_emblem.png` (`1254×1254`, `1:1`, transparent PNG) — Illustrated portrait & golden S&A monogram emblem (Invitation intro)
+- `assets/uploads/whatsapp-image-2026-12-11-at-1-24-50-pm-27271c.jpg` (`1254×1254`, `1:1`) — Original monogram JPEG (archived asset)
 - `assets/uploads/ca550b01d5b66dacd10e3ae06af30b16-caab51.jpg` (`576×1024`, `9:16`) — Antique aged parchment background texture (Schedule; fixed `::before` layer)
 - `assets/uploads/templ-ad9e13.png` (`736×1308`, `9:16`) — Kerala carved temple pillar, bells, banana leaves & brass Nilavilakku (Schedule decor; subtle top-left corner on mobile, full side framing on desktop)
